@@ -1,0 +1,11 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 麦克风主体 -->
+  <rect x="9" y="2" width="6" height="12" rx="3" fill="#2A5C83" stroke="#2A5C83" stroke-width="0.5"/>
+  
+  <!-- 麦克风架 -->
+  <path d="M6 10v2c0 3.314 2.686 6 6 6s6-2.686 6-6v-2" stroke="#2A5C83" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- 麦克风支架 -->
+  <line x1="12" y1="18" x2="12" y2="22" stroke="#2A5C83" stroke-width="2" stroke-linecap="round"/>
+  <line x1="8" y1="22" x2="16" y2="22" stroke="#2A5C83" stroke-width="2" stroke-linecap="round"/>
+</svg>

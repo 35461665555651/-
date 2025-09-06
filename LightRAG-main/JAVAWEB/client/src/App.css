@@ -1,0 +1,2682 @@
+:root {
+    --primary-blue: #2A5C83;    /* 主蓝色 */
+    --accent-red: #C3423F;      /* 强调红色 */
+    --success-green: #27AE60;   /* 成功绿色 */
+    --background: #F5F7FA;     /* 页面背景色 */
+    --text-dark: #2C3E50;       /* 正文深色 */
+    --glass-bg: rgba(255, 255, 255, 0.4); /* 毛玻璃背景 */
+    --ai-bg: #F0F8FF;          /* AI消息背景 */
+    --user-bg: #2A5C83;        /* 用户消息背景 */
+    --border: #C3E1F5;         /* 边框颜色 */
+}
+
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: '微软雅黑', 'Segoe UI', sans-serif;
+    background: #E6F4F1;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.app {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 主页英雄区域 */
+.hero-container {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 40px;
+    position: relative;
+    min-height: 100vh;
+}
+
+.hero-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(26, 60, 92, 0.65) 0%, rgba(42, 92, 131, 0.65) 100%);
+    z-index: 1;
+}
+
+/* 毛玻璃效果卡片 */
+.glassmorphism-card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 4rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 1400px;
+  margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* 系统主标题 */
+.system-title {
+    text-align: center;
+    font-size: 3.5rem;
+    color: white;
+    margin-bottom: 4rem;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 导航按钮网格 */
+.nav-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 二列等宽布局 */
+    gap: 2rem;                 /* 网格间隙 */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 导航卡片 */
+.nav-card {
+    text-decoration: none;
+    border-radius: 15px;
+  padding: 2rem;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    min-height: 220px;         /* 最小高度保持统一 */
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;          /* 隐藏溢出动画 */
+    cursor: pointer;
+    transform: translateY(0);
+}
+
+.nav-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 卡片悬流动画效果 */
+.nav-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    transition: 0.6s;
+}
+
+/* 悬停时触发流光动画 */
+.nav-card:hover::before {
+    left: 100%;
+}
+
+.patient-card {
+    background: linear-gradient(135deg, #2A5C83 0%, #3498db 100%);
+    background-size: 200% 200%;
+    animation: gradientBG 5s ease infinite;
+}
+
+.doctor-card {
+    background: linear-gradient(135deg, #C3423F 0%, #E74C3C 100%);
+    background-size: 200% 200%;
+    animation: gradientBG 5s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.card-content {
+    color: white;
+  text-align: center;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.nav-card:hover .card-content {
+    transform: scale(1.05);
+}
+
+.card-content h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.card-content p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.nav-card:hover .card-content h2 {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-card:hover .card-content p {
+    opacity: 1;
+}
+
+/* 问诊界面样式 */
+.consult-container {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem;
+    height: 100vh;
+    background: #E6F4F1;
+    min-width: 0;
+}
+
+/* 单面板模式样式 */
+.consult-container.single-panel {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    place-items: center;
+}
+
+.chat-main {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(42,92,131,0.06);
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+    overflow: hidden;
+    min-width: 0;
+    color: #333333;
+}
+
+.chat-header {
+    padding: 1.5rem 1.5rem 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    background: var(--primary-blue);
+}
+
+.chat-input-container {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.chat-header h2 {
+    font-size: 1.2rem;
+    color: #e8eaed;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    font-weight: normal;
+}
+
+.chat-header p {
+    color: #9aa0a6;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* 文件上传按钮样式 */
+.file-upload-btn {
+    padding: 10px 15px;
+    margin-right: 10px;
+    background-color: white;
+    color: #2A5C83;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.file-upload-btn:hover {
+    color: white;
+    background-color: #2A5C83;
+    border-color: #2A5C83;
+}
+
+.file-upload-btn i {
+    font-size: 18px;
+    margin-right: 6px;
+}
+
+/* 隐藏原生文件输入框 */
+.file-input {
+    display: none;
+}
+
+.message-flow {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    min-width: 0;
+    background: white;
+}
+
+.message-bubble {
+    max-width: 90%;
+    margin: 1rem 0;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    line-height: 1.6;
+    animation: fadeIn 0.3s;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    color: #e8eaed;
+}
+
+.ai-message {
+    background: var(--primary-blue);
+    margin-right: auto;
+    border-radius: 18px;
+}
+
+.user-message {
+    background: #4d5d82;
+    color: white;
+    margin-left: auto;
+    border-radius: 18px;
+}
+
+.examples-list {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.examples-list li {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* 聊天输入区域 */
+.input-group {
+    position: relative;
+    padding: 1.5rem;
+    background: white;
+    min-height: 85px; /* 固定最小高度避免按钮错位 */
+    border-radius: 0 0 1rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* 药品表单输入组 */
+.prescription-section .input-group {
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    padding: 0;
+    min-height: auto;
+    border-radius: 0;
+}
+
+/* 隐藏滚动条但保留滚动功能 */
+.message-flow::-webkit-scrollbar,
+.chat-input::-webkit-scrollbar,
+.message-bubble::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.message-flow,
+.chat-input,
+.message-bubble {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* 输入框 */
+.chat-input {
+    width: 100%;
+    padding: 12px 50px 12px 20px;
+    border: 1px solid #e0e0e0;
+    background-color: white;
+    border-radius: 20px;
+    font-size: 1rem;
+    color: #333;
+    resize: none;
+    font-family: inherit;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    resize: none;
+    min-height: 56px;
+    max-height: 82px;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    flex-grow: 1;
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: #8ab4f8;
+    background-color: var(--primary-blue);
+}
+
+.chat-input::placeholder {
+    color: #9aa0a6;
+}
+
+.chat-input:empty {
+    height: 56px;
+    min-height: 56px;
+    max-height: 56px;
+}
+
+/* 发送按钮 */
+.send-btn {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: transparent;
+    color: #2A5C83;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.send-btn:hover {
+    background: rgba(138, 180, 248, 0.2);
+    color: #ffffff;
+}
+
+.send-btn:disabled {
+    color: #555;
+    cursor: not-allowed;
+    background: transparent;
+}
+
+/* 加载动画 - 三点缓动效果 */
+.loading-message {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-message span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-blue);
+    animation: bounce 1.4s infinite ease-in-out;
+}
+
+.loading-message span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-message span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+}
+
+.loading-circle {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 推荐诊室面板 */
+.recommendation-panel {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(42,92,131,0.06);
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+}
+
+/* 全宽推荐面板（单面板时自适应宽度并居中） */
+.recommendation-panel.full-width {
+    grid-column: 1 / -1;
+    width: min(900px, 92vw);
+    margin: 0 auto;
+    height: auto;
+    min-height: 60vh;
+}
+
+.recommendation-header {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.recommendation-header h2 {
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+}
+
+.recommendation-content {
+    flex: 1;
+    padding: 1.2rem 1.5rem 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    overflow-y: auto; /* 保持滚动功能 */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+.recommendation-content::-webkit-scrollbar {
+    display: none;
+  }
+
+.department-card {
+    background: #f8f9fa;
+    border-radius: 0.8rem;
+    padding: 1.2rem;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.department-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: 0.8rem;
+}
+
+.match-rate {
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+}
+
+.match-rate span {
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+.doctors-list {
+    margin-top: 1rem;
+}
+
+.doctors-list h3 {
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+.doctor-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    background: #f8f9fa;
+    margin-bottom: 0.8rem;
+    border-left: 3px solid #ccc;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.doctor-item::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: #ccc;
+    transition: all 0.2s;
+    z-index: 1;
+}
+
+.doctor-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.doctor-item.selected {
+    border-left-color: var(--success-green);
+}
+
+.doctor-item.selected::before {
+    background: var(--success-green);
+}
+
+.doctor-item.unavailable {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.doctor-item.unavailable::before {
+    background: #999;
+}
+
+.doctor-info h4 {
+    margin-bottom: 0.3rem;
+    color: var(--text-dark);
+}
+
+.doctor-info p {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.doctor-status {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 1rem;
+    background: #E3F2FD;
+    color: var(--primary-blue);
+    white-space: nowrap; /* 禁止换行 */
+}
+
+.doctor-item.unavailable .doctor-status {
+    background: #f0f0f0;
+    color: #777;
+}
+
+.register-btn {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.register-btn:hover:not(:disabled) {
+    background: #1c4566;
+}
+
+.register-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* 三点缓动等待效果 - 气泡样式 */
+.typing-indicator {
+    background-color: var(--ai-bg);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    margin: 1rem 0;
+    display: inline-flex;
+    align-items: center;
+    max-width: 80%;
+    margin-right: auto;
+    position: relative;
+    animation: fadeIn 0.3s;
+}
+
+.typing-indicator::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 15px;
+    width: 12px;
+    height: 12px;
+    background: var(--ai-bg);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transform: rotate(45deg);
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-blue);
+    border-radius: 50%;
+    margin: 0 4px;
+    display: inline-block;
+    animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes typingBounce {
+    0%, 80%, 100% { 
+        transform: translateY(0);
+    } 
+    40% { 
+        transform: translateY(-8px);
+    }
+}
+
+/* 模态框样式 */
+.modal-mask {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-mask.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 1rem;
+  padding: 2rem;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    animation: slideUp 0.3s;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+  text-align: center;
+}
+
+.modal-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.input-field {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.input-field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+}
+
+/* 日期选择框样式 */
+input[type="date"] {
+    position: relative;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    color: #333;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* 隐藏原生日期图标 */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* 隐藏原生日期组件 */
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-inner-spin-button {
+    display: none;
+}
+
+/* 自定义日期显示样式 */
+input[type="date"]:valid {
+    color: #333;
+    background: white;
+}
+
+input[type="date"]:valid::-webkit-datetime-edit {
+    display: block;
+    color: #333;
+}
+
+input[type="date"]:valid::-webkit-datetime-edit-year-field,
+input[type="date"]:valid::-webkit-datetime-edit-month-field,
+input[type="date"]:valid::-webkit-datetime-edit-day-field {
+    color: #333;
+    padding: 0;
+}
+
+/* 未选择时的占位符 */
+input[type="date"]:not(:valid) {
+    color: transparent;
+}
+
+input[type="date"]:not(:valid)::before {
+    content: "请选择预约日期";
+    color: #999;
+    position: absolute;
+    left: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Firefox特殊处理 */
+@-moz-document url-prefix() {
+    input[type="date"]:not(:valid) {
+        color: transparent;
+    }
+    input[type="date"]:not(:valid)::before {
+        content: "请选择预约日期";
+        color: #999;
+        position: absolute;
+        left: 0.8rem;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    input[type="date"]:valid {
+        color: #333;
+    }
+}
+
+/* 错误状态提示 */
+.input-field.invalid .custom-placeholder {
+    color: var(--accent-red);
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.custom-date-input {
+    height: 40px; /* 固定高度 */
+    color: var(--text-dark) !important; /* 强制显示文本 */
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+    color: transparent;
+    background: white;
+    /* 防止文本选择 */
+    user-select: none;
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* 未选择时的伪元素 */
+.custom-date-input:not(:valid):before {
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    padding: 0 5px;
+    z-index: 2;
+}
+
+.custom-date-input:focus {
+    color: transparent; /* 保持聚焦时透明 */
+}
+
+/* 当输入框获得焦点时隐藏伪元素 */
+.custom-date-input:focus:not(:valid):before {
+    content: none;
+}
+
+/* 针对浏览器原生日期组件 */
+.custom-date-input::-webkit-datetime-edit-text,
+.custom-date-input::-webkit-datetime-edit-year-field,
+.custom-date-input::-webkit-datetime-edit-month-field,
+.custom-date-input::-webkit-datetime-edit-day-field {
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+  /* 选择日期后的文本颜色 */
+.custom-date-input:valid {
+    color: inherit;
+    
+}
+
+/* Firefox特殊处理 */
+@-moz-document url-prefix() {
+    .custom-date-input {
+      color: transparent !important;
+    }
+    .custom-date-input:valid {
+      color: inherit !important;
+    }
+  }
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--primary-blue);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #3367d6;
+}
+
+/* 禁用按钮样式 */
+.submit-btn-disabled {
+  background-color: #c1c1c1 !important;
+  cursor: not-allowed !important;
+}
+
+.submit-btn-disabled:hover {
+  background-color: #c1c1c1 !important;
+}
+
+/* 预约信息样式 */
+.appointment-info {
+    background: #f8f9fa;
+    border-radius: 0.8rem;
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    border-left: 3px solid var(--primary-blue);
+}
+
+.info-item {
+    margin-bottom: 0.8rem;
+    display: flex;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item .label {
+    font-weight: 500;
+    color: #555;
+    width: 90px;
+}
+
+.info-item .value {
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 科室选择器样式 */
+.department-selector {
+    margin-top: 1rem;
+    background: #f8f9fa;
+    border-radius: 0.8rem;
+    padding: 1.2rem;
+}
+
+.department-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+
+.department-tab {
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    background: #f0f0f0;
+    color: #555;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.department-tab:hover {
+    background: #e0e0e0;
+}
+
+.department-tab.active {
+    background: var(--primary-blue);
+    color: white;
+}
+
+/* 医生工作站样式 */
+.doctor-portal {
+    padding: 2rem;
+    height: 100vh;
+    background: #f0f2f5;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* 隐藏滚动条但保留功能 */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* 针对Webkit浏览器（Chrome、Safari等）隐藏滚动条 */
+.doctor-portal::-webkit-scrollbar {
+    display: none;
+}
+
+.portal-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.portal-header h1 {
+    color: var(--primary-blue);
+    font-size: 2rem;
+    margin: 0;
+}
+
+.portal-content {
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr 1fr;
+    gap: 2rem;
+    /* 修改固定高度为最小高度，允许内容扩展 */
+    min-height: calc(100vh - 120px);
+    padding-bottom: 2rem;
+}
+
+/* 调整每个区域滚动设置 */
+.queue-section,
+.chat-section,
+.prescription-section {
+    max-height: calc(100vh - 150px);
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.queue-section::-webkit-scrollbar,
+.chat-section::-webkit-scrollbar,
+.prescription-section::-webkit-scrollbar {
+    display: none;
+}
+
+/* 左侧挂号队列样式 */
+.queue-section {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.queue-section h2 {
+    color: var(--primary-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.appointments-list {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.appointments-list::-webkit-scrollbar {
+    display: none;
+}
+
+.appointment-card {
+    background: #f8f9fa;
+    border-radius: 0.8rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 3px solid #e0e0e0;
+}
+
+.appointment-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-left-color: var(--primary-blue);
+}
+
+.appointment-card.selected {
+    background: #e3f2fd;
+    border: 1px solid var(--primary-blue);
+    border-left: 3px solid var(--primary-blue);
+}
+
+.patient-info h3 {
+    margin: 0 0 0.7rem 0;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    border-bottom: 1px dashed #e0e0e0;
+    padding-bottom: 0.5rem;
+}
+
+.patient-info p {
+    margin: 0.3rem 0;
+    color: #666;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+
+.patient-info p:before {
+    content: "•";
+    margin-right: 0.5rem;
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+.appointment-status {
+    margin-top: 0.8rem;
+    padding: 0.3rem 0.8rem;
+    background: #e3f2fd;
+    color: var(--primary-blue);
+    border-radius: 1rem;
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* 根据不同状态显示不同颜色 */
+.appointment-status.status-pending {
+    background: #e3f2fd;
+    color: var(--primary-blue);
+}
+
+.appointment-status.status-completed {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+/* 中间聊天框样式 */
+.chat-section {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-section h2 {
+    color: var(--primary-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 0.8rem;
+    margin-bottom: 1rem;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.chat-messages::-webkit-scrollbar {
+    display: none;
+}
+
+.message {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.message.sent {
+    align-items: flex-end;
+}
+
+.message.received {
+    align-items: flex-start;
+}
+
+.message-content {
+    max-width: 80%;
+    padding: 0.8rem 1rem;
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.message.sent .message-content {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.chat-input-form {
+    display: flex;
+    gap: 0.8rem;
+    width: 100%;
+    align-items: center;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 0.8rem;
+    font-size: 1rem;
+}
+
+.send-button {
+    padding: 0.8rem 1.5rem;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.send-button:hover {
+    background: #1976d2;
+}
+
+/* 语音识别按钮样式 */
+.voice-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #2A5C83;
+    border: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.voice-button img {
+    filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);
+    transition: filter 0.3s ease;
+}
+
+.voice-button:hover {
+    background: #2A5C83;
+    color: white;
+    border-color: #2A5C83;
+}
+
+.voice-button:hover img {
+    filter: brightness(0) invert(1);
+}
+
+.voice-button.recording {
+    background: #ff4444;
+    color: white;
+    border-color: #ff4444;
+    animation: pulse 1.5s infinite;
+}
+
+/* 不再隐藏img，交由组件内部逻辑控制显示 */
+
+.voice-button.processing {
+    background: #ffa500;
+    color: white;
+    border-color: #ffa500;
+}
+
+/* 保持processing状态下的显示由组件内部控制 */
+
+.voice-button.disabled {
+    background: #f0f0f0;
+    color: #ccc;
+    cursor: not-allowed;
+    border-color: #e0e0e0;
+}
+
+.voice-button.disabled:hover {
+    background: #f0f0f0;
+    color: #ccc;
+    border-color: #e0e0e0;
+}
+
+.voice-button.disabled img {
+    opacity: 0.6;
+    filter: brightness(0) saturate(100%) invert(80%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7);
+    }
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(255, 68, 68, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 68, 68, 0);
+    }
+}
+
+/* 右侧开具药方样式 */
+.prescription-section {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.prescription-section h2 {
+    color: var(--primary-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.prescription-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.prescription-form::-webkit-scrollbar {
+    display: none;
+}
+
+.prescription-section .patient-info {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    border-left: 3px solid var(--primary-blue);
+}
+
+.prescription-section .patient-info h3 {
+    margin: 0 0 0.8rem 0;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 0.5rem;
+}
+
+.prescription-section .patient-info p {
+    margin: 0.5rem 0;
+    color: #555;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+}
+
+.prescription-section .patient-info p:before {
+    content: "•";
+    margin-right: 0.5rem;
+    color: var(--primary-blue);
+}
+
+/* 药品选择区域样式优化 */
+.medicine-selection {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.medicine-selection h3 {
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
+}
+
+.medicines-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    max-height: 200px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0.5rem;
+}
+
+.medicines-list::-webkit-scrollbar {
+    display: none;
+}
+
+.medicine-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem;
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+}
+
+.medicine-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.medicine-item span {
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 0.3rem;
+    max-width: 70%;
+}
+
+.medicine-item button {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.medicine-item button:hover {
+    background: #1976d2;
+    transform: scale(1.1);
+}
+
+/* 已选药品区域样式优化 */
+.selected-medicines {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.selected-medicines h3 {
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
+}
+
+.selected-medicines-list {
+    max-height: 200px;
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.selected-medicines-list::-webkit-scrollbar {
+    display: none;
+}
+
+.selected-medicine {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: white;
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+}
+
+.selected-medicine:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.medicine-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.medicine-name {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.medicine-spec {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.medicine-quantity {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.3rem;
+}
+
+.medicine-quantity label {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.medicine-quantity input {
+    width: 60px;
+    padding: 0.3rem;
+    border: 1px solid #ddd;
+    border-radius: 0.3rem;
+    text-align: center;
+}
+
+.medicine-quantity .unit {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.selected-medicine button {
+    background: #f44336;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-left: 0.5rem;
+}
+
+.selected-medicine button:hover {
+    background: #d32f2f;
+}
+
+.diagnosis-input textarea,
+.notes-input textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 0.8rem;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.submit-prescription {
+    padding: 1rem;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 0.8rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.submit-prescription:hover {
+    background: #1976d2;
+}
+
+.no-patient-selected {
+    text-align: center;
+    color: #666;
+    padding: 2rem;
+}
+
+/* 药方历史样式 */
+.prescriptions-history {
+    grid-column: 1 / -1;
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(42,92,131,0.06);
+}
+
+.prescriptions-history h2 {
+    color: var(--primary-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.prescriptions-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.prescription-card {
+    background: #f8f9fa;
+    border-radius: 0.8rem;
+    padding: 1.2rem;
+    border-left: 3px solid var(--primary-blue);
+}
+
+.prescription-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.prescription-header h3 {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+.prescription-date {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.prescription-diagnosis {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.prescription-medicines {
+    margin-bottom: 1rem;
+}
+
+.prescription-medicines ul {
+    list-style: none;
+    padding: 0;
+}
+
+.prescription-medicines li {
+    margin-bottom: 0.5rem;
+    color: #666;
+}
+
+.prescription-notes {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* 响应式布局 */
+@media (max-width: 1200px) {
+    .portal-content {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 1rem;
+    }
+
+    .queue-section,
+    .diagnosis-section {
+        height: auto;
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .doctor-portal {
+        padding: 1rem;
+    }
+    
+    .portal-header h1 {
+        font-size: 2rem;
+    }
+    
+    .medicine-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .prescriptions-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* WebSocket连接状态样式 */
+.connection-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-indicator.connected {
+    background-color: #4caf50;
+    box-shadow: 0 0 5px #4caf50;
+}
+
+.status-indicator.disconnected {
+    background-color: #f44336;
+    box-shadow: 0 0 5px #f44336;
+}
+
+.refresh-button {
+    margin-left: 12px;
+    padding: 4px 10px;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.refresh-button:hover {
+    background: #1976d2;
+}
+
+.no-medicines {
+    padding: 1rem;
+    text-align: center;
+  color: #888;
+    font-style: italic;
+    background: white;
+    border-radius: 0.5rem;
+}
+
+/* 添加自定义药品表单样式 */
+.custom-medicine-form {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #ddd;
+}
+
+.custom-medicine-form h3 {
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
+}
+
+.custom-medicine-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    align-items: end;
+}
+
+/* 修改手动添加药品区域的输入框和标签样式 */
+.medicine-selection .input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.medicine-selection .input-group label {
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+    color: #555;
+}
+
+.medicine-selection .input-group input {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 0.3rem;
+    font-size: 0.9rem;
+    background-color: #fff;
+    color: #333;
+}
+
+/* 修改药品选择区域的背景 */
+.medicine-selection {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+/* 修改单位、规格、药品名称输入框的背景 */
+.medicine-selection input[type="text"],
+.medicine-selection input[type="number"] {
+    background-color: #fff;
+    color: #333;
+}
+
+/* 修改添加按钮样式 */
+.add-custom-medicine-btn {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 0.3rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    height: 36px;
+}
+
+.add-custom-medicine-btn:hover {
+    background: #1976d2;
+}
+
+/* 确保药品添加区域内的输入框文本可见 */
+.medicine-selection input::placeholder {
+    color: #999;
+}
+
+/* AI服务状态指示器 */
+.ai-status {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.available .status-indicator {
+  background-color: #4caf50;
+  box-shadow: 0 0 5px #4caf50;
+}
+
+.unavailable .status-indicator {
+  background-color: #f44336;
+  box-shadow: 0 0 5px #f44336;
+}
+
+.ai-status .status-text {
+  font-weight: 500;
+}
+
+/* 系统消息样式 */
+.message-bubble.system-message {
+  background: #f2f2f2;
+  color: #777;
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0.8rem auto;
+  font-style: italic;
+  max-width: 90%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  border: 1px dashed #ddd;
+}
+
+/* 模态框样式增强 */
+.modal-title {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+  border-bottom: 2px solid #4285f4;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-subtitle {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #5f6368;
+  font-size: 0.9rem;
+}
+
+.required-mark {
+  color: #ea4335;
+  margin-left: 2px;
+}
+
+.privacy-notice {
+  font-size: 0.8rem;
+  color: #5f6368;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.modal-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.input-field label {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+.input-field input {
+  padding: 0.8rem;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border 0.3s ease;
+}
+
+.input-field input:focus {
+  border-color: #4285f4;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+}
+
+.input-field {
+  margin-bottom: 1rem;
+}
+
+.submit-btn {
+  background-color: #4285f4;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.submit-btn:hover {
+  background-color: #3367d6;
+}
+
+/* 模态框关闭按钮 */
+.close-modal-btn {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 1.5rem;
+  background: transparent;
+  border: none;
+  color: #5f6368;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+/* 表单验证样式 */
+.input-error {
+  border-color: #ea4335 !important;
+  background-color: rgba(234, 67, 53, 0.03);
+}
+
+.error-message {
+  color: #ea4335;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  margin-bottom: 0;
+  padding-left: 0.3rem;
+}
+
+.close-modal-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #ea4335;
+}
+
+/* 确保模态框内容有正确的位置定位 */
+.modal-content {
+  position: relative;
+  padding: 1.5rem;
+}
+
+/* 添加测试连接按钮样式 */
+.test-connection-btn {
+  margin-left: 10px;
+  padding: 3px 8px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.2s;
+}
+
+.test-connection-btn:hover {
+  background-color: #357ab8;
+}
+
+.test-connection-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* 添加think标签内容的显示样式 */
+.think-content {
+  background-color: #f0f8ff;
+  padding: 10px;
+  margin: 10px 0;
+  border-left: 3px solid #4a90e2;
+  font-style: italic;
+  color: #555;
+  white-space: pre-wrap;
+}
+
+/* 渲染think内容的标题 */
+.think-title {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #4a90e2;
+}
+
+/* 添加AI诊断按钮样式 */
+.chat-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.chat-input-form {
+  display: flex;
+  width: 100%;
+}
+
+.ai-diagnosis-btn {
+  padding: 10px 15px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.ai-diagnosis-btn:hover:not(:disabled) {
+  background-color: #357ab8;
+}
+
+.ai-diagnosis-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ai-diagnosis-btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.ai-diagnosis-btn.requesting {
+  background-color: #f39c12;
+  position: relative;
+}
+
+.ai-diagnosis-btn.requesting:after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 50%;
+  right: 10px;
+  margin-top: -10px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+}
+
+/* AI思考过程样式 */
+.message.ai-thinking {
+  background-color: rgba(74, 144, 226, 0.05);
+  border-left: 3px solid #4a90e2;
+  margin: 10px 0;
+  padding: 0;
+}
+
+.thinking-content {
+  background-color: transparent !important;
+  padding: 10px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.think-title {
+  font-weight: bold;
+  color: #4a90e2;
+  margin-bottom: 5px;
+}
+
+.think-text {
+  white-space: pre-wrap;
+  font-style: italic;
+  color: #555;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+/* 消息样式更新 */
+.message.ai {
+  align-self: flex-start;
+}
+
+.message.doctor {
+  align-self: flex-end;
+}
+
+.message.user {
+  align-self: flex-end;
+}
+.message.user .message-content {
+  background: #43a047 !important;
+  color: #fff !important;
+  border-radius: 1rem !important;
+  border-bottom-right-radius: 0.3rem !important;
+  box-shadow: 0 2px 8px rgba(67,160,71,0.13) !important;
+}
+.message.user .message-timestamp {
+  color: #e0ffe0 !important;
+  text-align: right;
+}
+
+.message.ai .message-content {
+  background-color: #f0f8ff;
+  border-left: 3px solid #4a90e2;
+}
+
+.message.ai.local-ai .message-content {
+  background-color: #f0fff0;
+  border-left: 3px solid #4CAF50;
+}
+
+.message.doctor .message-content {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+.message.system {
+  align-self: center;
+  max-width: 80%;
+  margin: 10px auto;
+  width: 100%;
+  text-align: center;
+}
+
+.message.system .message-content {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #666;
+  border: none;
+  font-style: italic;
+  padding: 8px 16px;
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 0.85rem;
+}
+
+/* 添加时间戳显示 */
+.message-timestamp {
+  font-size: 0.7rem;
+  color: #999;
+  margin-top: 3px;
+  text-align: right;
+}
+
+.message.user .message-timestamp,
+.message.doctor .message-timestamp {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 科室分类按钮样式 */
+.department-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.category-btn {
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.category-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.category-btn.active {
+  background-color: #4CAF50;
+  color: white;
+  border-color: #4CAF50;
+}
+
+/* 部门列表样式优化 */
+.department-list {
+  max-height: 200px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  scrollbar-width: thin;
+}
+
+.department-item {
+  padding: 8px;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.department-item:hover {
+  background-color: #e9e9e9;
+}
+
+.department-item.selected {
+  background-color: #4CAF50;
+  color: white;
+}
+
+/* 科室选择框可滚动但隐藏滚动条 */
+.department-scrollable-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  background-color: #f5f5f5;
+  border: 1px solid #eee;
+  margin-bottom: 15px;
+}
+
+/* 隐藏滚动条 - Webkit浏览器 */
+.department-scrollable-list::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+/* 隐藏滚动条 - Firefox */
+.department-scrollable-list {
+  scrollbar-width: none;
+}
+
+/* 隐藏滚动条 - IE和Edge */
+.department-scrollable-list {
+  -ms-overflow-style: none;
+}
+
+/* 科室分类选择区样式 */
+.department-category-selector {
+  margin-bottom: 16px;
+}
+
+.department-category-selector h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+/* 滚动区域样式 */
+.scrollable-area {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.scrollable-area::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+/* 图片上传和OCR分析区域 */
+.image-upload-section {
+    background: var(--primary-blue);
+    border-radius: 10px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.3s ease;
+    padding: 0 15px;
+    margin: 15px auto;
+    width: calc(100% - 30px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.image-upload-section.expanded {
+    max-height: 600px;
+    opacity: 1;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.image-upload-section h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: var(--primary-blue);
+}
+
+.image-upload-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.image-upload-button,
+.image-process-button,
+.image-clear-button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    color: white;
+}
+
+.image-upload-button {
+    background-color: #4285f4;
+}
+
+.image-process-button {
+    background-color: #34a853;
+}
+
+.image-clear-button {
+    background-color: #ea4335;
+}
+
+.image-upload-button:hover,
+.image-process-button:hover,
+.image-clear-button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.image-upload-button:disabled,
+.image-process-button:disabled,
+.image-clear-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.image-preview-container {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-preview {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.image-info {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
+    width: 100%;
+}
+
+.image-info p {
+    margin: 5px 0;
+}
+
+.ocr-result-container {
+    margin-top: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 12px;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.ocr-result-container h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--primary-blue);
+}
+
+.ocr-result-text {
+    white-space: pre-wrap;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+    border: 1px solid #eee;
+}
+
+.ocr-result-text::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ocr-result-text::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 3px;
+}
+
+/* 调整聊天区域的样式，以适应新增的图片上传区域 */
+.chat-messages {
+    max-height: calc(100vh - 400px);
+}
+
+@media (max-width: 1200px) {
+    .image-upload-controls {
+        flex-wrap: wrap;
+    }
+    
+    .image-upload-button,
+    .image-process-button,
+    .image-clear-button {
+        flex: 1;
+        min-width: 100px;
+    }
+    
+    .chat-messages {
+        max-height: calc(100vh - 450px);
+    }
+}
+
+/* 图像分析按钮动画和额外样式 */
+.image-analysis-toggle {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-analysis-toggle.active {
+    background: var(--success-green);
+}
+
+/* 按钮点击波纹效果 */
+.image-analysis-toggle:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.image-analysis-toggle:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    20% {
+        transform: scale(25, 25);
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(40, 40);
+    }
+}
+
+/* 图标旋转动画 */
+.image-analysis-toggle.active i {
+    animation: rotateIcon 0.5s ease-out;
+}
+
+@keyframes rotateIcon {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(180deg); }
+}
+
+/* 已移除Gemini风格工具栏 */
+
+/* Markdown 渲染的排版优化 */
+.message-content h1,
+.message-content h2,
+.message-content h3,
+.message-content h4,
+.message-content h5,
+.message-content h6 {
+  margin: 0.4rem 0 0.6rem;
+  color: var(--text-dark);
+}
+
+.message-content h1 { font-size: 1.35rem; }
+.message-content h2 { font-size: 1.25rem; }
+.message-content h3 { font-size: 1.1rem; }
+
+.message-content p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+
+.message-content ul,
+.message-content ol {
+  padding-left: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.message-content li {
+  margin: 0.25rem 0;
+}
+
+.message-content code {
+  background: rgba(27,31,35,0.05);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.95em;
+}
+
+.message-content pre {
+  background: #f6f8fa;
+  padding: 0.8rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.message-content pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.message-content blockquote {
+  margin: 0.5rem 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid #c8daf5;
+  color: #555;
+}
+
+.message-content a {
+  color: #2A5C83;
+  text-decoration: underline;
+}
+
+/* 让Markdown列表内的间距在气泡内更紧凑 */
+.message-content ul > li + li,
+.message-content ol > li + li {
+  margin-top: 0.2rem;
+}
+
+/* 聊天界面：图片预览缩略图（图二样式） */
+.chat-image-preview {
+  margin: 12px 0 16px;
+}
+
+.chat-image-container {
+  position: relative;
+  display: inline-block;
+  border: 1px solid #e6e6e6;
+  background: #fafafa;
+  border-radius: 8px;
+  padding: 6px;
+  max-width: 220px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.chat-uploaded-image {
+  display: block;
+  width: 200px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.chat-image-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  color: #666;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.chat-image-remove:hover { background: #ff4d4f; color: #fff; }
+.chat-image-remove:disabled { opacity: .5; cursor: not-allowed; }
+
+.chat-image-processing,
+.chat-image-analyze {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  border-radius: 6px;
+  border: none;
+  text-align: center;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.chat-image-processing { background: rgba(0,0,0,0.75); color: #fff; }
+
+.chat-image-analyze { background: #4285f4; color: #fff; cursor: pointer; }
+.chat-image-analyze:hover { background: #3367d6; }
+.chat-image-analyze:disabled { background: #cfcfcf; cursor: not-allowed; }
+
+@media (max-width: 480px) {
+  .chat-uploaded-image { width: 160px; height: 112px; }
+  .chat-image-container { max-width: 180px; }
+}

@@ -1,0 +1,34 @@
+aiohttp
+configparser
+future
+
+# Additional Packages for export Functionality
+pandas>=2.0.0
+
+# Extra libraries are installed when needed using pipmaster
+
+pipmaster
+pydantic
+python-dotenv
+
+# Unicode Collation Algorithm for proper Chinese sorting
+pyuca
+
+setuptools
+tenacity
+
+# LLM packages
+tiktoken
+xlsxwriter>=3.1.0
+fastapi
+uvicorn
+python-dotenv
+httpx
+Pillow
+pytesseract
+sqlalchemy
+pydantic-settings
+asyncio
+aiohttp
+python-multipart
+mcp

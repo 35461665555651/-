@@ -1,0 +1,10 @@
+fastapi==0.95.1
+uvicorn==0.22.0
+python-multipart==0.0.6
+Pillow==9.5.0
+pytesseract==0.3.10
+pydantic==1.10.7
+python-jose==3.3.0
+passlib==1.7.4
+numpy==1.24.3
+opencv-python==4.7.0.72 
